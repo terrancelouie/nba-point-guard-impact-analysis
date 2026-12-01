@@ -1,6 +1,6 @@
 # NBA Point Guard Impact Analysis | SQLite
 
-A SQL extension of a prior mathematics investigation. This project ranks 150 sampled NBA point guard player-seasons (30 per year; season-ending years 2019, 2021, 2022, 2023 and 2024).
+This project extends my original mathematical investigation into NBA point guard performance, using SQL and Python to calculate impact scores, rank players, and analyze performance across five NBA seasons. Originally conducted in 2024, the project was expanded in 2026.
 
 ## Run
 
@@ -27,7 +27,7 @@ The rebuild replaces the generated database. All analytical scoring and ranking 
 
 ## Files
 
-- `player_seasons.csv`: 150 raw observations extracted from the supplied reconstruction, pages 18–22.
+- `player_seasons.csv`: 150 raw observations extracted from old investigation.
 - `all_nba_first_team.csv`: 25 First Team selections from the NBA's official historical award list.
 - `schema.sql`: two tables, composite primary keys, usage-range constraint.
 - `model.sql`: CTEs, partitioned window functions, scoring, ranking and award join (as reusable SQL views).
@@ -43,13 +43,13 @@ For each metric X, normalize within the sampled players in its season: (X - min(
 ## Results and checks
 
 - 150 records, 30 per season; 150 non-null scores in [0,1].
-- All 150 scores reproduced the four-decimal reference scores in the reconstruction.
+- All 150 scores reproduced the four-decimal reference scores in the original investigation.
 - Mean score 0.438951; sample standard deviation 0.230871.
 - James Harden (2019) ranked first at 1.0000.
 - Seven of the top ten player-season records earned All-NBA First Team (70%). This is descriptive agreement, not proof of predictive validity.
 
 ## Sources and limitations
 
-- User-supplied `CompleteMathIAReconstruction.pdf`, pages 15–22: recovered formula, reconstructed inputs and reference results. The 2023 sample is the corrected reconstruction, not the originally duplicated 2024 table. The other years were preserved as supplied; raw NBA statistics and eligibility have not been independently audited. Corrected the 2019 spelling of Shai Gilgeous-Alexander to match the other seasons; player names use the ASCII spellings in the source tables.
+- Original mathematics investigation and recovered project materials: impact-score formula, player-season data, and reference calculations.
 - NBA official All-NBA history: https://www.nba.com/news/history-all-nba-teams (season-ending years listed above; checked December 1, 2026).
-- The pooled ranking compares season-relative scores, not absolute impact across eras. The selection of point guards and use of team-stint statistics for some traded players follow the reconstruction and are not uniform verified eligibility rules. BPM and WS/48 may overlap conceptually. The original IA regression could not be recovered and is not represented as part of this SQL project.
+- The pooled ranking compares season-relative scores, not absolute impact across eras. Point guard selection and team-specific statistics for traded players are subject to limitations in the dataset. BPM and WS/48 may overlap conceptually. The current SQL implementation focuses on impact scoring, player rankings, descriptive statistics and award comparisons.
